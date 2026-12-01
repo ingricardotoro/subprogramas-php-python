@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subprogramas · Python, PHP y JavaScript</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:           #f6efdd;
+      --bg-card:      #fbf6e8;
+      --bg-card2:     #f2e9d0;
+      --accent:       #7a2418;
+      --accent-hover: #9e3020;
+      --text:         #1a1610;
+      --text-muted:   #7a6c54;
+      --sidebar-bg:   #1a1610;
+      --sidebar-text: #c8bda4;
+      --sidebar-dim:  #7a6c54;
+      --code-bg:      #1e1a14;
+      --code-text:    #e2d5bc;
+      --border:       #d4c9a8;
+      --border-soft:  #e8dcc8;
+      --kw:  #e07b6a;
+      --str: #8fbe74;
+      --cmt: #6e6352;
+      --num: #d4a04a;
+      --fn:  #7abecd;
+      --pp:  #b08fc8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── Sidebar ─────────────────────────────────────── */
+    .sidebar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 264px;
+      height: 100vh;
+      background: var(--sidebar-bg);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .sidebar::-webkit-scrollbar { width: 4px; }
+    .sidebar::-webkit-scrollbar-thumb { background: #3a3028; border-radius: 2px; }
+
+    .sidebar-header {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid #2e2820;
+    }
+
+    .sidebar-course {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 19px;
+      font-style: italic;
+      color: #e8dcc8;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .sidebar-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: #c8bda4;
+      text-transform: uppercase;
+    }
+
+    .sidebar-section-label {
+      padding: 18px 24px 6px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      color: #a89e8a;
+      text-transform: uppercase;
+    }
+
+    .sidebar nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 24px;
+      color: var(--sidebar-text);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: background 0.15s, color 0.15s;
+      border-left: 3px solid transparent;
+    }
+
+    .sidebar nav a:hover {
+      background: #24201a;
+      color: #f0e8d4;
+      border-left-color: #4a3a28;
+    }
+
+    .sidebar nav a.active {
+      background: #2a1e18;
+      color: #f0e8d4;
+      border-left-color: var(--accent);
+    }
+
+    .sidebar nav a .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 5px;
+      background: #2e2820;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sidebar-dim);
+      flex-shrink: 0;
+    }
+
+    .sidebar nav a.active .num {
+      background: var(--accent);
+      color: #fde8e0;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 20px 24px;
+      border-top: 1px solid #2e2820;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 13px;
+      color: #a89e8a;
+    }
+
+    /* ── Main content ────────────────────────────────── */
+    .main {
+      margin-left: 264px;
+      flex: 1;
+      padding: 56px 64px 120px 64px;
+      max-width: calc(100% - 264px);
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    /* ── Page header ─────────────────────────────────── */
+    .page-header {
+      margin-bottom: 56px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-header-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .page-header h1 {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 46px;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--text);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .page-header-meta {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* ── Part section ────────────────────────────────── */
+    .class-section {
+      display: none;
+    }
+
+    .class-section.active {
+      display: block;
+      animation: fadeIn 0.22s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .class-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .class-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fde8e0;
+      flex-shrink: 0;
+    }
+
+    .class-badge-label {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      line-height: 1;
+    }
+
+    .class-badge-num {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .class-title {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .class-title-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ── Section headings ────────────────────────────── */
+    .section-title {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--text);
+      margin: 32px 0 12px;
+    }
+
+    .subsection-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin: 24px 0 10px;
+    }
+
+    /* ── Objectives box ──────────────────────────────── */
+    .objectives {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+    }
+
+    .objectives-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .objectives ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .objectives ul li {
+      display: flex;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .objectives ul li::before {
+      content: '→';
+      color: var(--accent);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    /* ── Prose ───────────────────────────────────────── */
+    .prose p {
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .prose strong { color: var(--text); font-weight: 600; }
+
+    .prose ul, .prose ol {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+
+    .prose ul li, .prose ol li {
+      margin-bottom: 5px;
+    }
+
+    /* ── Code blocks ─────────────────────────────────── */
+    .code-block {
+      background: var(--code-bg);
+      border-radius: 10px;
+      margin: 18px 0;
+      overflow: hidden;
+    }
+
+    .code-block-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #141210;
+      border-bottom: 1px solid #2a2520;
+    }
+
+    .code-block-dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+    .code-block-dot:nth-child(1) { background: #6e4040; }
+    .code-block-dot:nth-child(2) { background: #6e6240; }
+    .code-block-dot:nth-child(3) { background: #3e5e3e; }
+
+    .code-block-lang {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #4a4038;
+      text-transform: uppercase;
+    }
+
+    .code-block pre {
+      padding: 20px 22px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--code-text);
+    }
+
+    .code-block pre::-webkit-scrollbar { height: 4px; }
+    .code-block pre::-webkit-scrollbar-thumb { background: #3a3028; border-radius: 2px; }
+
+    /* syntax colors */
+    .kw  { color: var(--kw);  }
+    .str { color: var(--str); }
+    .cmt { color: var(--cmt); font-style: italic; }
+    .num { color: var(--num); }
+    .fn  { color: var(--fn);  }
+    .pp  { color: var(--pp);  }
+
+    /* ── Inline code ─────────────────────────────────── */
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      background: var(--bg-card2);
+      color: var(--accent);
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── Tables ──────────────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 18px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    thead tr {
+      background: var(--bg-card2);
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 16px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: var(--bg-card); }
+
+    td code, th code { font-size: 12px; }
+
+    /* ── Info / warning cards ────────────────────────── */
+    .callout {
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 18px 0;
+      font-size: 14px;
+    }
+
+    .callout-warn {
+      background: #fbf0e8;
+      border: 1px solid #d4a87a;
+      border-left: 4px solid #c47a2a;
+    }
+
+    .callout-info {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--text-muted);
+    }
+
+    .callout-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      color: #c47a2a;
+    }
+
+    .callout-info .callout-label { color: var(--text-muted); }
+
+    /* ── Activity box ────────────────────────────────── */
+    .activity {
+      background: #fbf6e8;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 26px;
+      margin-top: 28px;
+    }
+
+    .activity-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .activity h4 {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    /* ── Descargas ───────────────────────────────────── */
+    .downloads {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .download-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 18px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .download-card:hover {
+      background: var(--bg-card2);
+      border-color: var(--accent);
+    }
+
+    .download-icon {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fbf6e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .download-name {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .download-desc {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+
+    /* ── Diagram / flow box ──────────────────────────── */
+    .flow-box {
+      background: var(--code-bg);
+      border-radius: 8px;
+      padding: 18px 24px;
+      margin: 16px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: #b0a898;
+      line-height: 1.8;
+      white-space: pre;
+    }
+
+    .divider { display: none; }
+
+    /* ── Bottom navigation bar ───────────────────────── */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 264px;
+      right: 0;
+      height: 62px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 64px;
+      z-index: 50;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.14s, border-color 0.14s;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-card2);
+      border-color: var(--text-muted);
+    }
+
+    .nav-btn.next {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fde8e0;
+    }
+
+    .nav-btn.next:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .page-counter {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px;
+    }
+
+    .page-counter strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ── Responsive ──────────────────────────────────── */
+    @media (max-width: 900px) {
+      .sidebar { width: 220px; }
+      .main { margin-left: 220px; max-width: calc(100% - 220px); padding: 36px 32px 100px; }
+      .bottom-nav { left: 220px; padding: 0 32px; }
+    }
+
+    @media (max-width: 640px) {
+      .sidebar { transform: translateX(-100%); }
+      .main { margin-left: 0; max-width: 100%; padding: 28px 20px 100px; }
+      .bottom-nav { left: 0; padding: 0 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-course">Paradigmas de Programación</div>
+    <div class="sidebar-tag">Unidad III · Subprogramas</div>
+  </div>
+
+  <div class="sidebar-section-label">Fundamentos</div>
+  <nav>
+    <a href="#parte1" class="active"><span class="num">1</span> ¿Qué es un Subprograma?</a>
+    <a href="#parte2"><span class="num">2</span> Conceptos Clave</a>
+    <a href="#parte3"><span class="num">3</span> Paso de Parámetros</a>
+  </nav>
+
+  <div class="sidebar-section-label">En la Práctica</div>
+  <nav>
+    <a href="#parte4"><span class="num">4</span> Subprogramas en Python</a>
+    <a href="#parte5"><span class="num">5</span> Subprogramas en PHP</a>
+    <a href="#parte6"><span class="num">6</span> Subprogramas en JavaScript</a>
+  </nav>
+
+  <div class="sidebar-section-label">Integración</div>
+  <nav>
+    <a href="#parte7"><span class="num">7</span> Comparativa y Pila de Llamadas</a>
+    <a href="#parte8"><span class="num">8</span> Entre Lenguajes · Actividad</a>
+    <a href="#parte9"><span class="num">9</span> Descargas</a>
+  </nav>
+
+  <div class="sidebar-footer">Ing. Ricardo Toro &nbsp;·&nbsp; 2026</div>
+</aside>
+
+<!-- ════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════ -->
+<main class="main">
+
+  <div class="page-header">
+    <div class="page-header-tag">Clase Teórica · Unidad III</div>
+    <h1>Subprogramas: Dividir para Programar</h1>
+    <div class="page-header-meta">Python · PHP · JavaScript &nbsp;·&nbsp; Ing. Ricardo Toro &nbsp;·&nbsp; UNAH · 2026</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       PARTE 1 — ¿QUÉ ES UN SUBPROGRAMA?
+  ═══════════════════════════════════════ -->
+  <section class="class-section" id="parte1">
+    <div class="class-header">
+      <div class="class-badge"><span class="class-badge-label">Parte</span><span class="class-badge-num">1</span></div>
+      <div>
+        <div class="class-title">¿Qué es un Subprograma?</div>
+        <div class="class-title-sub">Definición · Importancia · El principio de «divide y vencerás»</div>
+      </div>
+    </div>
+
+    <div class="objectives">
+      <div class="objectives-label">Objetivos de la clase</div>
+      <ul>
+        <li>Definir qué es un subprograma y por qué es una abstracción fundamental.</li>
+        <li>Distinguir definición, llamada, parámetros, retorno y ámbito.</li>
+        <li>Escribir y llamar subprogramas en Python, PHP y JavaScript.</li>
+        <li>Comprender cómo un programa puede llamar a un subprograma escrito en otro lenguaje.</li>
+      </ul>
+    </div>
+
+    <div class="section-title">Definición</div>
+    <div class="prose">
+      <p>Un <strong>subprograma</strong> es un bloque de código con <strong>nombre propio</strong> que realiza una tarea específica. Puede <strong>recibir datos</strong> (parámetros), <strong>ejecutar</strong> un conjunto de instrucciones y <strong>devolver un resultado</strong> a quien lo llamó. Según el lenguaje se les llama <em>funciones</em>, <em>procedimientos</em>, <em>rutinas</em> o <em>métodos</em> (cuando pertenecen a una clase).</p>
+      <p>Piénsalo como una receta en un recetario: la receta se escribe <strong>una sola vez</strong> (definición) y se puede preparar <strong>cuantas veces se quiera</strong> (llamada), cambiando los ingredientes (parámetros) para obtener un platillo (resultado).</p>
+    </div>
+
+    <div class="flow-box">  Programa principal                 Subprograma
+  ──────────────────                 ───────────────────────────
+  ...                                def calcular_impuesto(base):
+  isv = calcular_impuesto(100) ───►      return base * 0.15
+  ...        ▲                                   │
+             └──────── retorna 15.0 ◄────────────┘</div>
+
+    <div class="section-title">¿Por qué son Importantes?</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Beneficio</th><th>Qué significa</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Modularidad</strong></td><td>Un problema grande se divide en partes pequeñas y manejables.</td></tr>
+          <tr><td><strong>Reutilización</strong></td><td>Se escribe una vez y se usa muchas veces, evitando código duplicado.</td></tr>
+          <tr><td><strong>Abstracción</strong></td><td>Quien llama solo necesita saber <em>qué</em> hace, no <em>cómo</em> lo hace.</td></tr>
+          <tr><td><strong>Mantenimiento</strong></td><td>Un error se corrige en un solo lugar y el cambio se refleja en todo el programa.</td></tr>
+          <tr><td><strong>Legibilidad</strong></td><td>Un buen nombre (<code>calcular_total</code>) documenta la intención del código.</td></tr>
+          <tr><td><strong>Pruebas</strong></td><td>Cada subprograma puede probarse por separado (pruebas unitarias).</td></tr>
+          <tr><td><strong>Trabajo en equipo</strong></td><td>Distintas personas pueden desarrollar subprogramas distintos en paralelo.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-label">Relación con los paradigmas</div>
+      Los subprogramas son la base del <strong>paradigma procedural/estructurado</strong>. En el paradigma <strong>orientado a objetos</strong> se convierten en <em>métodos</em>, y en el <strong>funcional</strong> las funciones son ciudadanas de primera clase: se pasan como parámetros y se retornan como valores.
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PARTE 2 — CONCEPTOS CLAVE
+  ═══════════════════════════════════════ -->
+  <section class="class-section" id="parte2">
+    <div class="class-header">
+      <div class="class-badge"><span class="class-badge-label">Parte</span><span class="class-badge-num">2</span></div>
+      <div>
+        <div class="class-title">Conceptos Clave</div>
+        <div class="class-title-sub">Anatomía de un subprograma · Funciones vs. procedimientos · Ámbito</div>
+      </div>
+    </div>
+
+    <div class="section-title">Anatomía de un Subprograma</div>
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-block-dot"></div><div class="code-block-dot"></div><div class="code-block-dot"></div>
+        <span class="code-block-lang">Python — anatomía</span>
+      </div>
+      <pre><span class="cmt"># ① encabezado: nombre + parámetros formales</span>
+<span class="kw">def</span> <span class="fn">calcular_descuento</span>(monto, porcentaje=<span class="num">0</span>):
+    <span class="cmt"># ② cuerpo: variables locales e instrucciones</span>
+    descuento = monto * porcentaje / <span class="num">100</span>
+    <span class="cmt"># ③ retorno: el valor que se devuelve a quien llamó</span>
+    <span class="kw">return</span> descuento
+
+<span class="cmt"># ④ llamada: con parámetros reales (argumentos)</span>
+valor = <span class="fn">calcular_descuento</span>(<span class="num">500</span>, <span class="num">10</span>)   <span class="cmt"># 50.0</span></pre>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Concepto</th><th>Descripción</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Definición / declaración</strong></td><td>Donde se escribe el subprograma: nombre, parámetros y cuerpo. Por sí sola no ejecuta nada.</td></tr>
+          <tr><td><strong>Llamada / invocación</strong></td><td>La instrucción que ejecuta el subprograma: <code>calcular_descuento(500, 10)</code>.</td></tr>
+          <tr><td><strong>Parámetros formales</strong></td><td>Las variables declaradas en el encabezado (<code>monto</code>, <code>porcentaje</code>).</td></tr>
+          <tr><td><strong>Parámetros reales (argumentos)</strong></td><td>Los valores concretos que se envían en la llamada (<code>500</code>, <code>10</code>).</td></tr>
+          <tr><td><strong>Valor de retorno</strong></td><td>El resultado que el subprograma devuelve con <code>return</code>.</td></tr>
+          <tr><td><strong>Firma</strong></td><td>Nombre + lista de parámetros (+ tipos, si el lenguaje los usa).</td></tr>
+          <tr><td><strong>Parámetro por defecto</strong></td><td>Valor que toma el parámetro si no se envía (<code>porcentaje=0</code>).</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Funciones vs. Procedimientos</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Función</th><th>Procedimiento</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Retorna valor</strong></td><td>Sí, con <code>return</code></td><td>No (o retorna <code>None</code> / <code>void</code> / <code>undefined</code>)</td></tr>
+          <tr><td><strong>Se usa en</strong></td><td>Expresiones: <code>total = sumar(a, b)</code></td><td>Instrucciones: <code>imprimir_factura(f)</code></td></tr>
+          <tr><td><strong>Ejemplo</strong></td><td>Calcular, convertir, validar y responder</td><td>Mostrar, guardar, registrar</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">Ámbito (Alcance) de las Variables</div>
+    <div class="prose">
+      <p>Las variables creadas <strong>dentro</strong> de un subprograma son <strong>locales</strong>: nacen cuando se llama al subprograma y desaparecen cuando termina. Las variables definidas fuera son <strong>globales</strong>. Un buen subprograma recibe lo que necesita por parámetros y entrega su resultado con <code>return</code>, en lugar de depender de variables globales.</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-label">Cuidado en PHP</div>
+      En PHP una función <strong>no ve</strong> las variables globales automáticamente; habría que usar <code>global $x</code>. En Python y JavaScript sí puede leerlas. Por eso la buena práctica en los tres lenguajes es la misma: <strong>pasar los datos como parámetros</strong>.
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PARTE 3 — PASO DE PARÁMETROS
+  ═══════════════════════════════════════ -->
+  <section class="class-section" id="parte3">
+    <div class="class-header">
+      <div class="class-badge"><span class="class-badge-label">Parte</span><span class="class-badge-num">3</span></div>
+      <div>
+        <div class="class-title">Paso de Parámetros</div>
+        <div class="class-title-sub">Por valor · Por referencia · Cómo lo hace cada lenguaje</div>
+      </div>
+    </div>
+
+    <div class="section-title">Dos Mecanismos Clásicos</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Mecanismo</th><th>Qué recibe el subprograma</th><th>¿Afecta al original?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Por valor</strong></td><td>Una <strong>copia</strong> del dato.</td><td>No. Los cambios quedan dentro del subprograma.</td></tr>
+          <tr><td><strong>Por referencia</strong></td><td>La <strong>dirección</strong> del dato original.</td><td>Sí. Los cambios se ven fuera del subprograma.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">En Nuestros Tres Lenguajes</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Lenguaje</th><th>Comportamiento</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Python</strong></td><td>Pasa la referencia al objeto. Los <em>inmutables</em> (<code>int</code>, <code>str</code>, <code>tuple</code>) se comportan como por valor; los <em>mutables</em> (<code>list</code>, <code>dict</code>) pueden modificarse dentro.</td></tr>
+          <tr><td><strong>PHP</strong></td><td>Por valor por defecto (incluso los arreglos). Por referencia de forma explícita con <code>&amp;</code>: <code>function f(&amp;$x)</code>. Los objetos se comportan como referencia.</td></tr>
+          <tr><td><strong>JavaScript</strong></td><td>Los primitivos (<code>number</code>, <code>string</code>, <code>boolean</code>) por valor; los objetos y arreglos comparten la referencia, así que sus propiedades sí cambian.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-block-dot"></div><div class="code-block-dot"></div><div class="code-block-dot"></div>
+        <span class="code-block-lang">PHP — valor vs. referencia</span>
+      </div>
+      <pre>&lt;?php
+<span class="kw">function</span> <span class="fn">duplicarValor</span>(<span class="kw">int</span> $n): <span class="kw">void</span> { $n = $n * <span class="num">2</span>; }
+<span class="kw">function</span> <span class="fn">duplicarReferencia</span>(<span class="kw">int</span> &amp;$n): <span class="kw">void</span> { $n = $n * <span class="num">2</span>; }
+
+$a = <span class="num">5</span>;
+<span class="fn">duplicarValor</span>($a);       <span class="cmt">// $a sigue en 5  (se envió una copia)</span>
+<span class="fn">duplicarReferencia</span>($a);  <span class="cmt">// $a ahora es 10 (se envió el original)</span></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-block-dot"></div><div class="code-block-dot"></div><div class="code-block-dot"></div>
+        <span class="code-block-lang">Python — inmutable vs. mutable</span>
+      </div>
+      <pre><span class="kw">def</span> <span class="fn">incrementar</span>(n):
+    n += <span class="num">1</span>                  <span class="cmt"># crea un nuevo int local</span>
+
+<span class="kw">def</span> <span class="fn">agregar</span>(lista, item):
+    lista.<span class="fn">append</span>(item)     <span class="cmt"># modifica la misma lista</span>
+
+x = <span class="num">1</span>;  <span class="fn">incrementar</span>(x)       <span class="cmt"># x sigue en 1</span>
+l = [];  <span class="fn">agregar</span>(l, <span class="str">"A"</span>)    <span class="cmt"># l ahora es ['A']</span></pre>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-label">Idea para recordar</div>
+      Un subprograma que modifica sus argumentos produce un <strong>efecto secundario</strong>. Siempre que se pueda, es preferible <strong>retornar un valor nuevo</strong>: el código es más predecible y fácil de probar.
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PARTE 4 — PYTHON
+  ═══════════════════════════════════════ -->
+  <section class="class-section" id="parte4">
+    <div class="class-header">
+      <div class="class-badge"><span class="class-badge-label">Parte</span><span class="class-badge-num">4</span></div>
+      <div>
+        <div class="class-title">Subprogramas en Python</div>
+        <div class="class-title-sub">def · return · parámetros por defecto y nombrados · retorno múltiple · lambda</div>
+      </div>
+    </div>
+
+    <div class="section-title">Definir y Llamar</div>
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-block-dot"></div><div class="code-block-dot"></div><div class="code-block-dot"></div>
+        <span class="code-block-lang">Python — subprogramas.py</span>
+      </div>
+      <pre><span class="cmt"># 1. Función con retorno</span>
+<span class="kw">def</span> <span class="fn">sumar</span>(a, b):
+    <span class="kw">return</span> a + b
+
+<span class="cmt"># 2. Procedimiento (no retorna valor, devuelve None)</span>
+<span class="kw">def</span> <span class="fn">saludar</span>(nombre):
+    <span class="fn">print</span>(<span class="str">f"Hola, </span>{nombre}<span class="str">"</span>)
+
+<span class="cmt"># 3. Parámetro por defecto + anotaciones de tipo</span>
+<span class="kw">def</span> <span class="fn">calcular_impuesto</span>(base: <span class="kw">float</span>, tasa: <span class="kw">float</span> = <span class="num">15</span>) -&gt; <span class="kw">float</span>:
+    <span class="kw">return</span> <span class="fn">round</span>(base * tasa / <span class="num">100</span>, <span class="num">2</span>)
+
+<span class="cmt"># 4. Retorno múltiple (tupla)</span>
+<span class="kw">def</span> <span class="fn">dividir</span>(a, b):
+    <span class="kw">return</span> a // b, a % b
+
+<span class="cmt"># 5. Función anónima (lambda)</span>
+cuadrado = <span class="kw">lambda</span> x: x ** <span class="num">2</span>
+
+<span class="cmt"># ── Llamadas ──</span>
+<span class="fn">print</span>(<span class="fn">sumar</span>(<span class="num">3</span>, <span class="num">4</span>))                      <span class="cmt"># 7</span>
+<span class="fn">saludar</span>(<span class="str">"Ana"</span>)                            <span class="cmt"># Hola, Ana</span>
+<span class="fn">print</span>(<span class="fn">calcular_impuesto</span>(<span class="num">100</span>))            <span class="cmt"># 15.0  (usa tasa=15)</span>
+<span class="fn">print</span>(<span class="fn">calcular_impuesto</span>(tasa=<span class="num">18</span>, base=<span class="num">100</span>))  <span class="cmt"># 18.0  (argumentos nombrados)</span>
+cociente, residuo = <span class="fn">dividir</span>(<span class="num">17</span>, <span class="num">5</span>)        <span class="cmt"># 3, 2</span>
+<span class="fn">print</span>(<span class="fn">cuadrado</span>(<span class="num">6</span>))                       <span class="cmt"># 36</span></pre>
+    </div>
+
+    <div class="section-title">Número Variable de Argumentos</div>
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-block-dot"></div><div class="code-block-dot"></div><div class="code-block-dot"></div>
+        <span class="code-block-lang">Python — *args</span>
+      </div>
+      <pre><span class="kw">def</span> <span class="fn">total</span>(*precios):
+    <span class="kw">return</span> <span class="fn">sum</span>(precios)
+
+<span class="fn">total</span>(<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>)   <span class="cmt"># 60</span></pre>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-label">Particularidades de Python</div>
+      La indentación define el cuerpo del subprograma. Las funciones son objetos: se pueden guardar en variables, pasar como argumento y retornar desde otras funciones.
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PARTE 5 — PHP
+  ═══════════════════════════════════════ -->
+  <section class="class-section" id="parte5">
+    <div class="class-header">
+      <div class="class-badge"><span class="class-badge-label">Parte</span><span class="class-badge-num">5</span></div>
+      <div>
+        <div class="class-title">Subprogramas en PHP</div>
+        <div class="class-title-sub">function · tipos · referencia con &amp; · funciones anónimas y flecha</div>
+      </div>
+    </div>
+
+    <div class="section-title">Definir y Llamar</div>
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-block-dot"></div><div class="code-block-dot"></div><div class="code-block-dot"></div>
+        <span class="code-block-lang">PHP — subprogramas.php</span>
+      </div>
+      <pre>&lt;?php
+<span class="cmt">// 1. Función con retorno y tipos declarados</span>
+<span class="kw">function</span> <span class="fn">sumar</span>(<span class="kw">float</span> $a, <span class="kw">float</span> $b): <span class="kw">float</span> {
+    <span class="kw">return</span> $a + $b;
+}
+
+<span class="cmt">// 2. Procedimiento (no retorna valor)</span>
+<span class="kw">function</span> <span class="fn">saludar</span>(<span class="kw">string</span> $nombre): <span class="kw">void</span> {
+    <span class="kw">echo</span> <span class="str">"Hola, </span>$nombre<span class="str">&lt;br&gt;"</span>;
+}
+
+<span class="cmt">// 3. Parámetro por defecto</span>
+<span class="kw">function</span> <span class="fn">calcularImpuesto</span>(<span class="kw">float</span> $base, <span class="kw">float</span> $tasa = <span class="num">15</span>): <span class="kw">float</span> {
+    <span class="kw">return</span> <span class="fn">round</span>($base * $tasa / <span class="num">100</span>, <span class="num">2</span>);
+}
+
+<span class="cmt">// 4. Retorno múltiple (arreglo)</span>
+<span class="kw">function</span> <span class="fn">dividir</span>(<span class="kw">int</span> $a, <span class="kw">int</span> $b): <span class="kw">array</span> {
+    <span class="kw">return</span> [<span class="fn">intdiv</span>($a, $b), $a % $b];
+}
+
+<span class="cmt">// 5. Función anónima y función flecha</span>
+$cuadrado = <span class="kw">function</span> ($x) { <span class="kw">return</span> $x ** <span class="num">2</span>; };
+$doble    = <span class="kw">fn</span>($x) =&gt; $x * <span class="num">2</span>;
+
+<span class="cmt">// ── Llamadas ──</span>
+<span class="kw">echo</span> <span class="fn">sumar</span>(<span class="num">3</span>, <span class="num">4</span>);                           <span class="cmt">// 7</span>
+<span class="fn">saludar</span>(<span class="str">"Ana"</span>);                             <span class="cmt">// Hola, Ana</span>
+<span class="kw">echo</span> <span class="fn">calcularImpuesto</span>(<span class="num">100</span>);                 <span class="cmt">// 15</span>
+<span class="kw">echo</span> <span class="fn">calcularImpuesto</span>(tasa: <span class="num">18</span>, base: <span class="num">100</span>); <span class="cmt">// 18  (argumentos nombrados, PHP 8)</span>
+[$cociente, $residuo] = <span class="fn">dividir</span>(<span class="num">17</span>, <span class="num">5</span>);       <span class="cmt">// 3, 2</span>
+<span class="kw">echo</span> $cuadrado(<span class="num">6</span>);                            <span class="cmt">// 36</span>
+<span class="kw">echo</span> $doble(<span class="num">6</span>);                               <span class="cmt">// 12</span></pre>
+    </div>
+
+    <div class="section-title">Reutilizar Subprogramas desde otro Archivo</div>
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-block-dot"></div><div class="code-block-dot"></div><div class="code-block-dot"></div>
+        <span class="code-block-lang">PHP — index.php</span>
+      </div>
+      <pre>&lt;?php
+<span class="kw">require_once</span> <span class="str">'subprogramas.php'</span>;   <span class="cmt">// trae las funciones definidas allá</span>
+<span class="kw">echo</span> <span class="fn">sumar</span>(<span class="num">10</span>, <span class="num">5</span>);</pre>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-label">Particularidades de PHP</div>
+      Las variables llevan <code>$</code>; las funciones no. Los tipos (<code>int</code>, <code>float</code>, <code>string</code>, <code>void</code>) son opcionales pero recomendados. Los nombres de función no distinguen mayúsculas: <code>Sumar()</code> y <code>sumar()</code> son la misma.
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PARTE 6 — JAVASCRIPT
+  ═══════════════════════════════════════ -->
+  <section class="class-section" id="parte6">
+    <div class="class-header">
+      <div class="class-badge"><span class="class-badge-label">Parte</span><span class="class-badge-num">6</span></div>
+      <div>
+        <div class="class-title">Subprogramas en JavaScript</div>
+        <div class="class-title-sub">Declaración · expresión · función flecha · callbacks</div>
+      </div>
+    </div>
+
+    <div class="section-title">Definir y Llamar</div>
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-block-dot"></div><div class="code-block-dot"></div><div class="code-block-dot"></div>
+        <span class="code-block-lang">JavaScript — subprogramas.js</span>
+      </div>
+      <pre><span class="cmt">// 1. Declaración de función con retorno</span>
+<span class="kw">function</span> <span class="fn">sumar</span>(a, b) {
+  <span class="kw">return</span> a + b;
+}
+
+<span class="cmt">// 2. Procedimiento (retorna undefined)</span>
+<span class="kw">function</span> <span class="fn">saludar</span>(nombre) {
+  console.<span class="fn">log</span>(<span class="str">`Hola, </span>${nombre}<span class="str">`</span>);
+}
+
+<span class="cmt">// 3. Parámetro por defecto</span>
+<span class="kw">function</span> <span class="fn">calcularImpuesto</span>(base, tasa = <span class="num">15</span>) {
+  <span class="kw">return</span> Math.<span class="fn">round</span>(base * tasa) / <span class="num">100</span>;
+}
+
+<span class="cmt">// 4. Retorno múltiple (objeto)</span>
+<span class="kw">function</span> <span class="fn">dividir</span>(a, b) {
+  <span class="kw">return</span> { cociente: Math.<span class="fn">floor</span>(a / b), residuo: a % b };
+}
+
+<span class="cmt">// 5. Expresión de función y función flecha</span>
+<span class="kw">const</span> cuadrado = <span class="kw">function</span> (x) { <span class="kw">return</span> x ** <span class="num">2</span>; };
+<span class="kw">const</span> doble    = (x) =&gt; x * <span class="num">2</span>;
+
+<span class="cmt">// ── Llamadas ──</span>
+console.<span class="fn">log</span>(<span class="fn">sumar</span>(<span class="num">3</span>, <span class="num">4</span>));                 <span class="cmt">// 7</span>
+<span class="fn">saludar</span>(<span class="str">"Ana"</span>);                             <span class="cmt">// Hola, Ana</span>
+console.<span class="fn">log</span>(<span class="fn">calcularImpuesto</span>(<span class="num">100</span>));        <span class="cmt">// 15</span>
+<span class="kw">const</span> { cociente, residuo } = <span class="fn">dividir</span>(<span class="num">17</span>, <span class="num">5</span>); <span class="cmt">// 3, 2</span>
+console.<span class="fn">log</span>(<span class="fn">cuadrado</span>(<span class="num">6</span>), <span class="fn">doble</span>(<span class="num">6</span>));        <span class="cmt">// 36 12</span></pre>
+    </div>
+
+    <div class="section-title">Funciones como Parámetros (Callbacks)</div>
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-block-dot"></div><div class="code-block-dot"></div><div class="code-block-dot"></div>
+        <span class="code-block-lang">JavaScript — callback y evento</span>
+      </div>
+      <pre><span class="kw">const</span> precios = [<span class="num">100</span>, <span class="num">250</span>, <span class="num">80</span>];
+<span class="kw">const</span> conIsv  = precios.<span class="fn">map</span>(p =&gt; p * <span class="num">1.15</span>);   <span class="cmt">// la flecha es un subprograma</span>
+
+<span class="cmt">// El navegador llama al subprograma cuando ocurre el evento</span>
+document.<span class="fn">querySelector</span>(<span class="str">'#btnCalcular'</span>)
+  .<span class="fn">addEventListener</span>(<span class="str">'click'</span>, () =&gt; {
+    console.<span class="fn">log</span>(<span class="fn">sumar</span>(<span class="num">2</span>, <span class="num">3</span>));
+  });</pre>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-label">Ojo con los argumentos</div>
+      JavaScript no verifica la cantidad de argumentos: <code>sumar(3)</code> no da error, retorna <code>NaN</code> porque <code>b</code> queda <code>undefined</code>. Los parámetros por defecto ayudan a evitarlo.
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PARTE 7 — COMPARATIVA Y PILA
+  ═══════════════════════════════════════ -->
+  <section class="class-section" id="parte7">
+    <div class="class-header">
+      <div class="class-badge"><span class="class-badge-label">Parte</span><span class="class-badge-num">7</span></div>
+      <div>
+        <div class="class-title">Comparativa y Pila de Llamadas</div>
+        <div class="class-title-sub">El mismo concepto, tres sintaxis · Qué pasa en memoria al llamar</div>
+      </div>
+    </div>
+
+    <div class="section-title">Cuadro Comparativo</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Elemento</th><th>Python</th><th>PHP</th><th>JavaScript</th></tr></thead>
+        <tbody>
+          <tr><td>Palabra clave</td><td><code>def</code></td><td><code>function</code></td><td><code>function</code></td></tr>
+          <tr><td>Cuerpo</td><td>Indentación</td><td><code>{ }</code></td><td><code>{ }</code></td></tr>
+          <tr><td>Retorno</td><td><code>return</code></td><td><code>return</code></td><td><code>return</code></td></tr>
+          <tr><td>Sin retorno</td><td><code>None</code></td><td><code>void</code> / <code>null</code></td><td><code>undefined</code></td></tr>
+          <tr><td>Por defecto</td><td><code>tasa=15</code></td><td><code>$tasa = 15</code></td><td><code>tasa = 15</code></td></tr>
+          <tr><td>Nombrados</td><td><code>f(tasa=18)</code></td><td><code>f(tasa: 18)</code></td><td>Con objeto: <code>f({tasa: 18})</code></td></tr>
+          <tr><td>Por referencia</td><td>Objetos mutables</td><td><code>&amp;$x</code></td><td>Objetos y arreglos</td></tr>
+          <tr><td>Anónima</td><td><code>lambda x: x*2</code></td><td><code>fn($x) =&gt; $x*2</code></td><td><code>x =&gt; x*2</code></td></tr>
+          <tr><td>Importar</td><td><code>import modulo</code></td><td><code>require_once</code></td><td><code>import</code> / <code>&lt;script&gt;</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title">La Pila de Llamadas (Call Stack)</div>
+    <div class="prose">
+      <p>Cada vez que se llama a un subprograma, el sistema crea un <strong>registro de activación</strong> en la pila: guarda los parámetros, las variables locales y la <strong>dirección de retorno</strong> (en qué punto continuar). Al ejecutarse <code>return</code>, el registro se elimina y el control regresa a quien llamó.</p>
+    </div>
+    <div class="flow-box">  calcular_factura(datos)            ← se llama primero
+  │
+  ├─► calcular_subtotal(items)        apila
+  │     └─► calcular_importe_linea()  apila → retorna → desapila
+  │   ◄── retorna (lineas, subtotal)  desapila
+  │
+  ├─► calcular_descuento(...)         apila → retorna → desapila
+  └─► calcular_impuesto(...)          apila → retorna → desapila
+
+  Pila en el momento más profundo:
+  ┌──────────────────────────┐
+  │ calcular_importe_linea   │ ← cima
+  │ calcular_subtotal        │
+  │ calcular_factura         │
+  │ programa principal       │
+  └──────────────────────────┘</div>
+
+    <div class="callout callout-info">
+      <div class="callout-label">Recursividad</div>
+      Un subprograma puede <strong>llamarse a sí mismo</strong> (por ejemplo, <code>factorial(n) = n * factorial(n-1)</code>). Cada llamada apila un nuevo registro; si no existe un <strong>caso base</strong> que detenga la recursión, la pila se desborda (<em>stack overflow</em>).
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PARTE 8 — ENTRE LENGUAJES
+  ═══════════════════════════════════════ -->
+  <section class="class-section" id="parte8">
+    <div class="class-header">
+      <div class="class-badge"><span class="class-badge-label">Parte</span><span class="class-badge-num">8</span></div>
+      <div>
+        <div class="class-title">Subprogramas entre Lenguajes</div>
+        <div class="class-title-sub">PHP llama a Python · El contrato JSON · Actividad práctica</div>
+      </div>
+    </div>
+
+    <div class="section-title">Un Subprograma en otro Proceso</div>
+    <div class="prose">
+      <p>La idea de subprograma no se limita a un solo archivo ni a un solo lenguaje. Si respetamos el mismo esquema (<strong>recibir parámetros → ejecutar → retornar resultado</strong>), un programa en PHP puede llamar a un subprograma escrito en Python. Así funciona el proyecto <code>index.php</code> + <code>calculadora_factura.py</code> de esta carpeta.</p>
+    </div>
+
+    <div class="flow-box">  [Navegador] ── formulario ──► index.php
+                                    │ json_encode($parametros)
+                                    ▼ stdin
+                       calculadora_factura.py
+                                    │ calcular_factura(datos)
+                                    ▼ stdout (JSON)
+                               index.php ── json_decode() ──► muestra la factura</div>
+
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-block-dot"></div><div class="code-block-dot"></div><div class="code-block-dot"></div>
+        <span class="code-block-lang">PHP — llamada al subprograma Python (resumen)</span>
+      </div>
+      <pre>$proceso = <span class="fn">proc_open</span>(<span class="str">'python calculadora_factura.py'</span>, $canales, $tuberias);
+<span class="fn">fwrite</span>($tuberias[<span class="num">0</span>], <span class="fn">json_encode</span>($parametros));   <span class="cmt">// ① enviar parámetros</span>
+<span class="fn">fclose</span>($tuberias[<span class="num">0</span>]);
+$salida = <span class="fn">stream_get_contents</span>($tuberias[<span class="num">1</span>]);    <span class="cmt">// ② recibir resultado</span>
+$resultado = <span class="fn">json_decode</span>($salida, <span class="kw">true</span>);        <span class="cmt">// ③ usarlo en PHP</span></pre>
+    </div>
+
+    <div class="code-block">
+      <div class="code-block-header">
+        <div class="code-block-dot"></div><div class="code-block-dot"></div><div class="code-block-dot"></div>
+        <span class="code-block-lang">Python — punto de entrada del subprograma</span>
+      </div>
+      <pre>datos = json.<span class="fn">loads</span>(sys.stdin.<span class="fn">read</span>())        <span class="cmt"># ① recibir</span>
+resultado = <span class="fn">calcular_factura</span>(datos)          <span class="cmt"># ② ejecutar</span>
+<span class="fn">print</span>(json.<span class="fn">dumps</span>(resultado))                 <span class="cmt"># ③ retornar</span></pre>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-label">La analogía</div>
+      El <strong>JSON de entrada</strong> cumple el papel de los <em>parámetros</em> y el <strong>JSON de salida</strong>, el del <em>valor de retorno</em>. En JavaScript se logra lo mismo con <code>fetch()</code> hacia una API: el subprograma vive en el servidor.
+    </div>
+
+    <div class="activity">
+      <div class="activity-label">Actividad práctica</div>
+      <h4>Escribe el mismo subprograma en los tres lenguajes</h4>
+      <div class="prose">
+        <ol>
+          <li>Crea <code>calcular_total(subtotal, descuento=0, isv=15)</code> en Python, PHP y JavaScript. Debe aplicar el descuento y luego el impuesto.</li>
+          <li>Llámalo con argumentos posicionales y, donde se pueda, con argumentos nombrados.</li>
+          <li>Escribe una versión que modifique un arreglo de precios <strong>por referencia</strong> y otra que retorne un arreglo nuevo. ¿Cuál es más segura?</li>
+          <li>En el proyecto de factura, agrega a <code>calculadora_factura.py</code> un subprograma <code>calcular_propina()</code> y muestra su resultado desde PHP.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       PARTE 9 — DESCARGAS
+  ═══════════════════════════════════════ -->
+  <section class="class-section" id="parte9">
+    <div class="class-header">
+      <div class="class-badge"><span class="class-badge-label">Parte</span><span class="class-badge-num">9</span></div>
+      <div>
+        <div class="class-title">Descargas</div>
+        <div class="class-title-sub">Código fuente del proyecto de factura · PHP + Python</div>
+      </div>
+    </div>
+
+    <div class="section-title">Archivos del Proyecto</div>
+    <div class="prose">
+      <p>Descarga los dos archivos del ejemplo de la Parte 8 para estudiarlos, ejecutarlos y resolver la actividad práctica.</p>
+    </div>
+
+    <div class="downloads">
+      <a class="download-card" href="descargas/calculadora_factura.py" download="calculadora_factura.py">
+        <span class="download-icon">&#8595;</span>
+        <span>
+          <span class="download-name">calculadora_factura.py</span>
+          <span class="download-desc">Subprograma en Python: recibe los datos en JSON, calcula la factura y retorna el resultado.</span>
+        </span>
+      </a>
+      <a class="download-card" href="descargas/index.php.txt" download="index.php">
+        <span class="download-icon">&#8595;</span>
+        <span>
+          <span class="download-name">index.php</span>
+          <span class="download-desc">Programa principal en PHP: muestra el formulario y llama al subprograma en Python.</span>
+        </span>
+      </a>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-label">Cómo ejecutarlo</div>
+      Coloca ambos archivos en la <strong>misma carpeta</strong> de tu servidor (por ejemplo, <code>htdocs</code> en XAMPP) y abre <code>index.php</code> desde el navegador. Si Python no responde, cambia la constante <code>PYTHON</code> en <code>index.php</code> por <code>'python'</code> o <code>'py'</code>.
+    </div>
+  </section>
+
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn prev" id="prevBtn">&#8592; Anterior</button>
+  <span class="page-counter" id="pageCounter"></span>
+  <button class="nav-btn next" id="nextBtn">Siguiente &#8594;</button>
+</nav>
+
+
+<script>
+  const sections = Array.from(document.querySelectorAll('.class-section'));
+  const navLinks = Array.from(document.querySelectorAll('.sidebar nav a'));
+  const mainEl   = document.querySelector('.main');
+  const prevBtn  = document.getElementById('prevBtn');
+  const nextBtn  = document.getElementById('nextBtn');
+  const counter  = document.getElementById('pageCounter');
+
+  let current = 0;
+
+  function showSection(index) {
+    if (index < 0 || index >= sections.length) return;
+
+    sections[current].classList.remove('active');
+    navLinks.forEach(a => a.classList.remove('active'));
+
+    current = index;
+    sections[current].classList.add('active');
+
+    const activeLink = document.querySelector(`.sidebar nav a[href="#${sections[current].id}"]`);
+    if (activeLink) activeLink.classList.add('active');
+
+    mainEl.scrollTo({ top: 0 });
+
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === sections.length - 1;
+    counter.innerHTML = `Parte <strong>${current + 1}</strong> de ${sections.length}`;
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const id  = link.getAttribute('href').slice(1);
+      const idx = sections.findIndex(s => s.id === id);
+      if (idx !== -1) showSection(idx);
+    });
+  });
+
+  prevBtn.addEventListener('click', () => showSection(current - 1));
+  nextBtn.addEventListener('click', () => showSection(current + 1));
+
+  showSection(0);
+</script>
+
+</body>
+</html>
